@@ -16,11 +16,12 @@ class PackageSorter
     end
   end
 
+  private
+
   def self.bulky?(width, height, length)
     volume = width * height * length
     volume >= VOLUME_THRESHOLD ||
       [width, height, length].any? { |d| d >= DIMENSION_THRESHOLD }
   end
 
-  private_class_method :bulky?
 end
